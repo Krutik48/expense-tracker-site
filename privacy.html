@@ -10,16 +10,20 @@
   <main>
     <p><a href="index.html">← Expense Tracker</a></p>
     <h1>Privacy Policy</h1>
-    <p class="meta">Last updated: 29 November 2026</p>
+    <p class="meta">Last updated: 29 November 2026 (end-to-end encrypted sync)</p>
 
     <h2>Summary</h2>
     <p>Expense Tracker has no servers of its own. Your financial data is stored on your
-      device. Nothing is sent to us, and we do not use analytics, advertising or tracking.</p>
+      device. If you turn on sync, it is end-to-end encrypted on your device before it is
+      stored in your own Google Drive, so Google cannot read it. Nothing is sent to us, and
+      we do not use analytics, advertising or tracking.</p>
 
     <h2>Data stored on your device</h2>
     <p>Transactions, accounts, categories, payment modes, recurring entries, investment
-      holdings and app settings are stored in a local database on your device. Bank statement
-      PDFs you import are processed and kept on your device.</p>
+      holdings and app settings are stored in a local database in the app's private storage on
+      your device. Bank statement PDFs you import are processed on your device and kept in the
+      app's private storage. Once you unlock a statement, the stored copy no longer needs its
+      bank password, so you can view it without retyping it.</p>
 
     <h2>Google Drive sync (optional)</h2>
     <p>If you sign in with Google, the app requests:</p>
@@ -30,13 +34,25 @@
       <li><strong>email and basic profile</strong>: only to show which Google account is
         connected.</li>
     </ul>
-    <p>The sync file contains your transactions, accounts, categories, payment modes,
-      recurring entries, investment records and display preferences (currency symbol,
-      portfolio style, live market data setting). It does <strong>not</strong> contain your
-      Gemini API key, biometric lock setting, bank statement passwords, statement PDF files,
-      or your Google sign-in tokens. Sign-in tokens are stored only on your device.</p>
-    <p>The data goes directly between your device and Google. It is never sent to us or any
-      other server.</p>
+    <p><strong>Everything is end-to-end encrypted.</strong> Before anything is uploaded, the
+      app encrypts it on your device with AES-256-GCM using a random data key. That data key is
+      itself stored in Drive only in locked form: once protected by your <em>sync password</em>
+      (using Argon2id) and once by your <em>recovery key</em>. Your sync password, recovery key
+      and data key never leave your devices, so Google, we, or anyone with access to your
+      Google account cannot read your synced data without them.</p>
+    <p>What is synced, in encrypted form: your transactions, accounts, categories, payment
+      modes, recurring entries, investment records, display preferences (currency symbol,
+      portfolio style, live market data setting), and your imported statements (the statement
+      PDF files, your markups on them, and your review progress).</p>
+    <p>What is <strong>never</strong> synced: your Gemini API key, biometric lock setting,
+      bank statement passwords, sync password, and Google sign-in tokens. These stay on each
+      device.</p>
+    <p>Google can still see that the app's files exist, how many there are, their sizes and
+      when they change, but not their contents. The data goes directly between your device and
+      Google. It is never sent to us or any other server.</p>
+    <p>If you forget your sync password, you can reset it with your recovery key. If you lose
+      both, nobody can decrypt the copy in Google Drive, including us. The data on your devices
+      is not affected, and you can remove the Drive copy and set up sync again.</p>
 
     <h2>Google API Services User Data Policy</h2>
     <p>Expense Tracker's use and transfer of information received from Google APIs adheres to
@@ -58,8 +74,8 @@
 
     <h2>Deleting your data</h2>
     <ul>
-      <li>In the app, <strong>Remove cloud backup</strong> deletes the sync file from your
-        Google Drive.</li>
+      <li>In the app, <strong>Remove cloud backup</strong> permanently deletes everything the
+        app stored in your Google Drive, including synced statements.</li>
       <li><strong>Sign out</strong> disconnects Google on that device.</li>
       <li><strong>Reset all data</strong> in Settings deletes the data stored on that device.</li>
       <li>You can also revoke the app's access at any time at
